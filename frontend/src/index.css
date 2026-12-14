@@ -1,0 +1,86 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Base resets ─────────────────────────────── */
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html, body {
+    @apply bg-bg-primary text-text-primary font-sans min-h-screen overflow-x-hidden;
+    line-height: 1.6;
+  }
+
+  a { @apply text-inherit no-underline transition-colors; }
+
+  button { font-family: inherit; }
+}
+
+/* ── Component classes ───────────────────────── */
+@layer components {
+  /* Glassmorphism panel */
+  .glass {
+    background: rgba(30, 41, 59, 0.65);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    @apply border border-white/10 rounded-2xl;
+  }
+
+  /* Card = glass + padding */
+  .card {
+    background: rgba(30, 41, 59, 0.65);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    @apply border border-white/10 rounded-2xl p-6;
+  }
+
+  /* Button base */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-sm transition-all duration-200 cursor-pointer border border-transparent;
+  }
+
+  /* Primary gradient button */
+  .btn-primary {
+    background: linear-gradient(135deg, #6366f1, #a78bfa);
+    @apply text-white;
+  }
+  .btn-primary:hover {
+    @apply -translate-y-0.5;
+    box-shadow: 0 0 24px rgba(99, 102, 241, 0.55);
+  }
+
+  /* Input / Textarea */
+  .input {
+    @apply w-full px-4 py-2.5 rounded-xl text-sm text-text-primary outline-none
+           transition-all duration-200;
+    background: rgba(15, 23, 42, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .input:focus {
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+  }
+  .input::placeholder { @apply text-text-secondary; }
+}
+
+/* ── Animations ──────────────────────────────── */
+@layer utilities {
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-in  { animation: fadeIn  0.5s ease both; }
+  .slide-up { animation: slideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
+}
+
+/* ── Custom scrollbar ────────────────────────── */
+.custom-scrollbar::-webkit-scrollbar       { width: 5px; }
+.custom-scrollbar::-webkit-scrollbar-track { background: #1e293b; }
+.custom-scrollbar::-webkit-scrollbar-thumb { background: #334155; border-radius: 99px; }
